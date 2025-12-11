@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - Nur Aizah Nabilah</title>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<style>
+body { 
+    font-family: Arial, sans-serif; 
+    margin:0; 
+    padding:0; 
+    background-color:#C0C0C0; 
+}
+
+
+header {
+    position: fixed; 
+    top:0; 
+    width:100%; 
+    background-color:#fff; 
+    padding:15px 20px;
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    box-shadow:0 2px 4px rgba(0,0,0,0.1); 
+    z-index:999;
+}
+nav { display:flex; justify-content:center; flex-wrap:wrap; gap:15px; }
+nav a { text-decoration:none; color:#333; font-size:14px; padding:5px 10px; }
+nav a:hover { color:#007bff; }
+nav a.active { font-weight:bold; color:#007bff; }
+
+
+.dropdown { position:relative; }
+.dropdown-content { 
+    display:none; 
+    position:absolute; 
+    background:#fff; 
+    min-width:180px; 
+    box-shadow:0 4px 8px rgba(0,0,0,0.1); 
+    border-radius:5px; 
+    flex-direction:column; 
+    z-index:1000; 
+}
+.dropdown-content a { padding:8px 15px; display:block; color:#333; text-decoration:none; }
+.dropdown-content a:hover { background:#f0f0f0; color:#007bff; }
+.dropdown:hover .dropdown-content { display:flex; flex-direction:column; }
+
+
+.top-offset { margin-top:100px; }
+section { scroll-margin-top:120px; }
+
+
+.image-banner-container { margin:20px auto; max-width:1200px; padding:0 15px; text-align:center; }
+.image-banner-container img { 
+    width:100%; 
+    max-width:1200px; 
+    border-radius:10px; 
+    object-fit:cover; 
+    box-shadow:0 4px 8px rgba(0,0,0,0.15); 
+}
+
+
+.card { border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+.card-body { text-align:center; }
+.card-title { font-weight:bold; }
+.card-text { text-align:justify; }
+
+
+.card-text.text-center { text-align:center; }
+
+
+.digital_clock { text-align:center; margin:20px 0; font-size:2em; color:#333; }
+.time { font-size:1.5em; font-weight:bold; }
+.date { font-size:0.9em; color:#666; }
+
+
+footer {
+    margin-top:40px; 
+    padding:15px 20px; 
+    background-color:#ffffff; 
+    border-top:1px solid #ccc; 
+    text-align:center; 
+    font-size:0.9em; 
+    color:#555;
+}
+
+.footer-info {
+    margin-bottom:10px; 
+    padding-bottom:10px; 
+    border-bottom:1px dashed #eee;
+}
+
+.footer-info p {
+    margin:5px 0; 
+    font-style:normal; 
+}
+
+.last-updated {
+    color:#777; 
+    font-style:normal; 
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+  
+  <div class="dropdown">
+      <a href="home.html" class="active">Home ▼</a>
+      <div class="dropdown-content">
+          <a href="#welcome">Introduction</a>
+          <a href="#gallery">Contact</a>
+      </div>
+  </div>
+
+  <a href="about.html">About</a>
+  <a href="education.html">Education</a>
+  <a href="skills.html">Skills</a>
+  <a href="experience.html">Experience</a>
+  <a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="top-offset"></div>
+
+
+<div class="image-banner-container">
+    <img src="header.png" alt="Header Image">
+</div>
+
+
+<div class="container mt-4" style="max-width:1200px;">
+  <div class="row g-3"> <!-- g-3 = gap antara card -->
+
+    <section id="welcome" class="card col-12 col-md-6">
+      <div class="card-body">
+        <h5 class="card-title">Introduction</h5>
+        <p class="card-text">Nur Aizah Nabilah, a final-year student pursuing the Bachelor of Information Science (Hons) Library Management, with a strong interest in information services, resource organization, and library operations.</p>
+      </div>
+    </section>
+
+    <section id="gallery" class="card col-12 col-md-6">
+      <div class="card-body">
+        <h5 class="card-title">Contact</h5>
+        <p class="card-text text-center">For further information, feel free to get in touch.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+
+<div class="digital_clock">
+  <div class="time">
+      <span class="hour">00</span> :
+      <span class="minute">00</span> :
+      <span class="second">00</span>
+      <span class="period">AM</span>
+  </div>
+  <div class="date">
+      <span class="day_name">Monday</span>,
+      <span class="month">January</span>
+      <span class="day_no">01</span>
+  </div>
+</div>
+
+<script>
+// Clock
+function clock() {
+  var today = new Date();
+  var hour = today.getHours();
+  var minute = today.getMinutes();
+  var second = today.getSeconds();
+  let period = "AM";
+  if(hour>=12) period="PM";
+  if(hour>12) hour-=12;
+  if(hour==0) hour=12;
+  document.querySelector('.hour').innerHTML=String(hour).padStart(2,'0');
+  document.querySelector('.minute').innerHTML=String(minute).padStart(2,'0');
+  document.querySelector('.second').innerHTML=String(second).padStart(2,'0');
+  document.querySelector('.period').innerHTML=period;
+  document.querySelector('.day_name').innerHTML=today.toLocaleString('default',{weekday:'long'});
+  document.querySelector('.month').innerHTML=today.toLocaleString('default',{month:'long'});
+  document.querySelector('.day_no').innerHTML=today.getDate();
+  setTimeout(clock,1000);
+}
+clock();
+
+// Smooth scroll for section links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        const headerOffset = 80; 
+        const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+        const offsetPosition = elementPosition - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    });
+});
+</script>
+
+
+<footer>
+    <div class="footer-info">
+        <p>🌐 Recommended: Latest Chrome, Firefox, or Edge</p>
+        <p class="last-updated">📅 Last Updated: 11 December 2025</p>
+    </div>
+    <center>
+        <p>&copy; 2025 Nur Aizah Nabilah. All rights reserved.</p>
+    </center>
+</footer>
+
+</body>
+</html>
